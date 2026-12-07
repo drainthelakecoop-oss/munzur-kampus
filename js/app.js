@@ -138,7 +138,6 @@
     let match = null, route = null;
     for (const r of ROUTES) { const m = path.match(r.re); if (m) { route = r; match = m; break; } }
     renderChrome(path);
-    document.body.classList.toggle('auth-page', path === '/giris');
     const main = $('#main');
     if (!route) { main.innerHTML = NotFound(); return; }
     if (route.roles && !route.roles.includes(role())) {
@@ -365,51 +364,38 @@
   }
 
   /* ================= GİRİŞ (sahte UBYS) ================= */
-  let loginTab = 'student';
   function LoginPage(main, params) {
     const next = params.get('next') || '/';
     const msg = params.get('msg');
     const teachers = D.users.filter(u => u.role === 'teacher');
-    const isT = loginTab === 'teacher';
     main.innerHTML = `
-    <div class="auth-wrap">
-      <a class="auth-back" href="#/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kampüs rehberine dön</a>
-      <div class="auth-card">
-        <div class="auth-brand">
-          <div class="auth-logo"><img src="assets/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fa-solid fa-building-columns'}))"></div>
-          <div><h2>MUNZUR KAMPÜS</h2><p>Kampüs Bilgi Sistemi</p></div>
+      <h2 class="page-title">UBYS girişi (simülasyon)</h2>
+      <p class="page-sub">Gerçek UBYS'ye bağlanılmaz. Tüm demo hesaplarda şifre <strong>1234</strong>.</p>
+      <div class="login-grid">
+        <div class="card">
+          ${msg ? `<div class="form-info" role="alert"><i class="fa-solid fa-lock"></i> ${esc(msg)}</div>` : ''}
+          ${role() !== 'visitor' ? `<div class="form-info">Şu an <strong>${esc(session.name)}</strong> olarak giriş yaptınız. Başka bir hesapla giriş yaparsanız bu sekmedeki oturum değişir.</div>` : ''}
+          <form id="loginForm" novalidate>
+            <div style="margin-bottom:10px;"><label class="lbl" for="lu">Kullanıcı adı</label><input class="input-field" id="lu" name="u" autocomplete="username" placeholder="ör. ogrenci ya da ayse.kaya" required></div>
+            <div style="margin-bottom:10px;"><label class="lbl" for="lp">Şifre</label><input class="input-field" id="lp" name="p" type="password" autocomplete="current-password" required></div>
+            <div id="loginErr" class="form-error" role="alert" style="display:none; margin-bottom:10px;"></div>
+            <button class="btn btn-primary" style="width:100%;" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Giriş yap</button>
+          </form>
+          <button class="btn btn-outline" style="width:100%; margin-top:8px;" data-act="as-visitor"><i class="fa-solid fa-user"></i> Ziyaretçi olarak devam et</button>
         </div>
-        <div class="auth-sim" role="note"><i class="fa-solid fa-flask" aria-hidden="true"></i> UBYS simülasyonu · gerçek sisteme bağlanmaz, gerçek şifrenizi girmeyin</div>
-        ${msg ? `<div class="form-info" role="alert"><i class="fa-solid fa-lock"></i> ${esc(msg)}</div>` : ''}
-        ${role() !== 'visitor' ? `<div class="form-info">Şu an <strong>${esc(session.name)}</strong> olarak giriş yaptınız. Başka bir hesapla girerseniz bu sekmedeki oturum değişir.</div>` : ''}
-        <div class="auth-tabs" role="tablist" aria-label="Giriş türü">
-          <button role="tab" aria-selected="${!isT}" class="${!isT ? 'active' : ''}" data-act="login-tab" data-t="student"><i class="fa-solid fa-user-graduate"></i> Öğrenci</button>
-          <button role="tab" aria-selected="${isT}" class="${isT ? 'active' : ''}" data-act="login-tab" data-t="teacher"><i class="fa-solid fa-chalkboard-user"></i> Akademisyen</button>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="fa-solid fa-id-card"></i> Tek tıkla demo hesaplar</h3></div>
+          <p class="small muted" style="margin-bottom:8px;">İpucu: bu sayfayı iki ayrı pencerede açıp birinde öğrenci, diğerinde akademisyen olarak girin.</p>
+          <button class="demo-acc" data-act="demo-login" data-user="ogrenci"><div class="avatar">AY</div><div class="grow"><b>Öğrenci olarak gir</b><div class="small muted">Ahmet Yılmaz • Bilgisayar Müh. 1. sınıf • kullanıcı: ogrenci</div></div><i class="fa-solid fa-arrow-right"></i></button>
+          <label class="lbl" style="margin-top:12px;" for="teacherPick">Akademisyen olarak gir</label>
+          <div class="row" style="flex-wrap:nowrap;"><select id="teacherPick" class="select-field">${teachers.map(u => `<option value="${u.username}">${esc(u.name)} — ${esc(staffById(u.staffId).department)}</option>`).join('')}</select>
+            <button class="btn btn-primary" data-act="demo-login-teacher">Gir</button></div>
+          <p class="small muted" style="margin-top:8px;">Öneri: <strong>Dr. Öğr. Üyesi Ayşe Kaya</strong> öğrencinin danışmanıdır; demo için en zengin hesap.</p>
         </div>
-        <form id="loginForm" novalidate>
-          <label class="lbl" for="lu">${isT ? 'Kullanıcı adı' : 'Öğrenci numarası veya kullanıcı adı'}</label>
-          <div class="auth-field"><i class="fa-solid fa-user" aria-hidden="true"></i><input class="input-field" id="lu" autocomplete="username" placeholder="${isT ? 'ör. ayse.kaya' : 'ör. 260101001 ya da ogrenci'}" required></div>
-          <label class="lbl" for="lp">Şifre</label>
-          <div class="auth-field"><i class="fa-solid fa-lock" aria-hidden="true"></i><input class="input-field" id="lp" type="password" autocomplete="current-password" placeholder="Demo şifresi: 1234" required>
-            <button type="button" class="auth-eye" data-act="toggle-pw" aria-label="Şifreyi göster"><i class="fa-solid fa-eye"></i></button></div>
-          <div id="loginErr" class="form-error" role="alert" style="display:none; margin-bottom:10px;"></div>
-          <button class="btn btn-primary auth-submit" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Giriş yap</button>
-          <div class="auth-links"><button type="button" class="linkbtn" data-act="forgot-pw">Şifremi unuttum</button><button type="button" class="linkbtn" data-act="as-visitor">Ziyaretçi olarak devam et →</button></div>
-        </form>
-        <div class="auth-divider"><span>veya hızlı demo girişi</span></div>
-        ${!isT ? `
-          <button class="demo-acc" data-act="demo-login" data-user="ogrenci"><div class="avatar">AY</div><div class="grow"><b>Ahmet Yılmaz</b><div class="small muted">Bilgisayar Müh. 1. sınıf • 260101001</div></div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
-        : `<div class="auth-teachers">${teachers.map(u => {
-            const s = staffById(u.staffId);
-            return `<button class="demo-acc" data-act="demo-login" data-user="${u.username}"><div class="avatar t">${initials(u.name)}</div><div class="grow"><b>${esc(u.name)}</b><div class="small muted">${esc(s.department)}${u.username === 'ayse.kaya' ? ' • <strong>danışman, demo için önerilen</strong>' : ''}</div></div><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`;
-          }).join('')}</div>`}
-        <p class="auth-foot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> İpucu: bu sayfayı iki ayrı sekmede açıp birinde öğrenci, diğerinde akademisyen olarak girin; değişiklikler anında yansır.</p>
-      </div>
-    </div>`;
+      </div>`;
     $('#loginForm').onsubmit = async (e) => {
       e.preventDefault();
       const err = $('#loginErr'); err.style.display = 'none';
-      if (!$('#lu').value.trim() || !$('#lp').value) { err.textContent = 'Kullanıcı adı ve şifre boş bırakılamaz.'; err.style.display = 'block'; return; }
       const btn = e.target.querySelector('button[type=submit]');
       try { await doLogin($('#lu').value, $('#lp').value, btn, next); }
       catch (ex) { err.textContent = ex.message || 'Giriş başarısız.'; err.style.display = 'block'; $('#lp').focus(); }
@@ -993,9 +979,7 @@
     logout: () => { session = API.logout(); lastUnread = null; ohDraft = null; toast('Çıkış yapıldı. Ziyaretçi görünümündesiniz.'); go('#/'); },
     'as-visitor': () => { session = API.logout(); go('#/'); },
     'demo-login': (el) => doLogin(el.dataset.user, '1234', el, parseHash().params.get('next') || '/'),
-    'login-tab': (el) => { loginTab = el.dataset.t; render(); const t = $(`[data-act=login-tab][data-t=${loginTab}]`); if (t) t.focus(); },
-    'toggle-pw': (el) => { const i = $('#lp'); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.innerHTML = `<i class="fa-solid ${show ? 'fa-eye-slash' : 'fa-eye'}"></i>`; el.setAttribute('aria-label', show ? 'Şifreyi gizle' : 'Şifreyi göster'); },
-    'forgot-pw': () => toast('Demo sürüm: tüm hesapların şifresi 1234. Gerçek UBYS şifreniz burada kullanılmaz.'),
+    'demo-login-teacher': (el) => doLogin($('#teacherPick').value, '1234', el, parseHash().params.get('next') || '/'),
     bell: () => { const p = $('#notifPanel'); p.classList.toggle('open'); $('#bellBtn').setAttribute('aria-expanded', p.classList.contains('open')); },
     'notif-open': async (el) => {
       const n = myNotifications().find(x => x.id === el.dataset.id);

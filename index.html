@@ -30,6 +30,7 @@
       position: relative;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       background: linear-gradient(135deg, #1b4b59 0%, #246873 45%, #172b35 100%);
     }
@@ -524,6 +525,130 @@
         font-size: 13.5px;
       }
     }
+
+    /* Hamburger (yalnızca mobilde görünür) */
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(23, 33, 40, 0.45);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .menu-toggle .bar { display: block; width: 20px; height: 2px; border-radius: 2px; background: #ffffff; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .site-header.menu-open .menu-toggle .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .site-header.menu-open .menu-toggle .bar:nth-child(2) { opacity: 0; }
+    .site-header.menu-open .menu-toggle .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== MOBİL / TABLET ===== */
+    @media (max-width: 860px) {
+      .top-bar { height: 34px; }
+      .top-links { gap: 16px; }
+      .top-links a { font-size: 11px; }
+      .cop31-badge { width: 22px; height: 22px; }
+      .cop31-badge svg { width: 16px; height: 16px; }
+
+      .main-nav { height: 70px; }
+      .main-nav .container { position: relative; }
+      .brand-img { height: 38px; }
+      .brand-title { font-size: 19px; }
+      .brand-subtitle { font-size: 11px; letter-spacing: 1.4px; }
+
+      .menu-toggle { display: inline-flex; }
+
+      /* Menü: başlığın altına açılan panel */
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(18, 28, 36, 0.96);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(127, 202, 217, 0.22);
+        border-radius: 14px;
+        padding: 6px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        max-height: calc(100dvh - 130px);
+        overflow-y: auto;
+        z-index: 60;
+      }
+      .site-header.menu-open .nav-menu { display: flex; }
+
+      .nav-item { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+      .nav-item:last-child { border-bottom: none; }
+      .nav-link {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 14px 12px;
+        font-size: 15px;
+        text-shadow: none;
+      }
+      .nav-item:hover .nav-link i { transform: none; }
+      .nav-item.active .nav-link i { transform: rotate(180deg); }
+      .nav-item:hover .nav-link { color: #ffffff; }
+      .nav-item.active .nav-link { color: #84d3e3; }
+
+      /* Munzur Kampüs bağlantısını mobilde öne çıkar */
+      .nav-item:first-child .nav-link {
+        background: rgba(127, 202, 217, 0.16);
+        border-radius: 10px;
+        color: #84d3e3;
+        font-weight: 600;
+      }
+
+      /* Açılır menüler akordeon olur */
+      .dropdown-menu {
+        position: static;
+        display: none;
+        min-width: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: rgba(255, 255, 255, 0.04);
+        border: none;
+        border-radius: 10px;
+        box-shadow: none;
+        backdrop-filter: none;
+        margin: 0 6px 8px;
+        padding: 4px 0;
+      }
+      .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+      .nav-item.active .dropdown-menu { display: block; }
+      .dropdown-menu a { padding: 12px 16px; font-size: 14px; }
+      .dropdown-menu a:hover { padding-left: 16px; }
+
+      .accessibility-widget { left: 12px; bottom: 18px; align-items: flex-end; flex-direction: column-reverse; gap: 10px; }
+      .a11y-panel { margin-left: 0; min-width: 0; width: min(260px, calc(100vw - 24px)); }
+      .hero-bottom-controls { bottom: 26px; }
+      .mouse-scroll { display: none; }
+      .slider-dots { gap: 10px; }
+      .dot { width: 9px; height: 9px; }
+      .dot.active { width: 32px; height: 7px; }
+
+      .demo-modal-backdrop { padding: 16px; }
+      .demo-modal { padding: 20px; }
+      .demo-modal-title { font-size: 16.5px; }
+    }
+
+    @media (max-width: 380px) {
+      .top-links { gap: 12px; }
+      .brand-title { font-size: 17px; }
+      .brand-img { height: 34px; }
+    }
   </style>
 </head>
 <body>
@@ -621,8 +746,13 @@
             </div>
           </a>
 
+          <!-- Mobil menü butonu -->
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navMenu">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          </button>
+
           <!-- Navigation Links -->
-          <ul class="nav-menu">
+          <ul class="nav-menu" id="navMenu">
             <!-- DOĞRUDAN YENİ SEKMEDE DEMO SİTESİNİ AÇAN BUTON -->
             <li class="nav-item">
               <a href="kampus-demo.html" target="_blank" rel="noopener noreferrer" class="nav-link">
@@ -860,6 +990,7 @@
         prevSlide();
       } else if (e.key === 'Escape') {
         closeDemoModal();
+        setMenu(false);
       }
     });
 
@@ -896,6 +1027,41 @@
         document.getElementById('a11yPanel').classList.remove('open');
       }
     });
+
+    // Mobil menü
+    const siteHeader = document.querySelector('.site-header');
+    const menuToggle = document.getElementById('menuToggle');
+    function setMenu(open) {
+      siteHeader.classList.toggle('menu-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+      if (!open) document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+    }
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenu(!siteHeader.classList.contains('menu-open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (siteHeader.classList.contains('menu-open') && !e.target.closest('.main-nav')) setMenu(false);
+    });
+    document.querySelectorAll('.dropdown-menu a, .nav-item:first-child .nav-link').forEach(a => {
+      a.addEventListener('click', () => setMenu(false));
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 860) setMenu(false); });
+
+    // Dokunmatik: sağa/sola kaydırarak slayt değiştir
+    let touchX = null, touchY = null;
+    const heroEl = document.querySelector('.hero-wrapper');
+    heroEl.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.site-header, .accessibility-widget, .demo-modal')) { touchX = null; return; }
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    }, { passive: true });
+    heroEl.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? nextSlide() : prevSlide(); }
+      touchX = null;
+    }, { passive: true });
 
     document.getElementById('a11yToggle').addEventListener('click', () => {
       document.getElementById('a11yPanel').classList.toggle('open');
