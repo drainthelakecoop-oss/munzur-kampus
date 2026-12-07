@@ -124,7 +124,8 @@ window.MK_API = (function () {
 
     async login(username, password) {
       await wait();
-      const u = D.users.find(x => x.username === String(username).trim().toLowerCase() && x.password === password);
+      const id = String(username).trim().toLowerCase();
+      const u = D.users.find(x => (x.username === id || x.studentNo === id) && x.password === password);
       if (!u) fail('Kullanıcı adı veya şifre hatalı.');
       const session = { username: u.username, role: u.role, name: u.name, staffId: u.staffId || null };
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
