@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Munzur Üniversitesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      background: radial-gradient(circle at 35% 40%, #2a6f7b 0%, #1d4b58 48%, #132833 100%);
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Container */
+    .hero-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1b4b59 0%, #246873 45%, #172b35 100%);
+    }
+
+    /* Background Video Slides */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hero-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Top Atmospheric Gradient Overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 25, 31, 0.72) 0%,
+        rgba(17, 25, 31, 0.36) 18%,
+        rgba(17, 25, 31, 0.04) 44%,
+        rgba(12, 20, 25, 0.14) 80%,
+        rgba(12, 20, 25, 0.48) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Header Wrapper */
+    .site-header {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      width: 100%;
+      height: 38px;
+      background: rgba(29, 38, 44, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 6vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .top-links a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.25px;
+      transition: color 0.2s ease;
+    }
+
+    .top-links a:hover {
+      color: #7cd1e2;
+    }
+
+    .cop31-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+
+    .cop31-badge {
+      width: 26px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .top-watermark {
+      opacity: 0.14;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Main Navbar */
+    .main-nav {
+      width: 100%;
+      height: 86px;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .brand-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #7fcad9;
+      line-height: 1.05;
+    }
+
+    .brand-subtitle {
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 1.7px;
+      color: #b7dde5;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    /* Navigation Menu */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 12px 2px;
+      letter-spacing: 0.15px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link i {
+      font-size: 10px;
+      opacity: 0.85;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .nav-link,
+    .nav-item.active .nav-link {
+      color: #84d3e3;
+    }
+
+    .nav-item:hover .nav-link i,
+    .nav-item.active .nav-link i {
+      transform: rotate(180deg);
+    }
+
+    /* Demo Dropdown Menus */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 235px;
+      background: rgba(23, 33, 40, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(127, 202, 217, 0.22);
+      border-radius: 8px;
+      padding: 8px 0;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.22s ease;
+      z-index: 50;
+    }
+
+    .nav-item:hover .dropdown-menu,
+    .nav-item.active .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 400;
+      transition: background 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(127, 202, 217, 0.16);
+      color: #84d3e3;
+      padding-left: 22px;
+    }
+
+    /* Bottom-Left Accessibility Button */
+    .accessibility-widget {
+      position: absolute;
+      left: 16px;
+      bottom: 22px;
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .a11y-btn {
+      width: 42px;
+      height: 42px;
+      background: #1a5a96;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .a11y-btn:hover {
+      background: #216db4;
+      transform: scale(1.06);
+    }
+
+    .a11y-panel {
+      display: none;
+      margin-left: 12px;
+      background: rgba(18, 28, 36, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(127, 202, 217, 0.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-width: 215px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .a11y-panel.open {
+      display: block;
+    }
+
+    .a11y-panel-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #84d3e3;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .a11y-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      padding: 6px 0;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .a11y-option:last-child {
+      border-bottom: none;
+    }
+
+    .a11y-action-btn {
+      background: rgba(127, 202, 217, 0.16);
+      border: 1px solid rgba(127, 202, 217, 0.3);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .a11y-action-btn:hover {
+      background: rgba(127, 202, 217, 0.32);
+    }
+
+    /* Bottom Center Scroll Indicator & Pagination Dots */
+    .hero-bottom-controls {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mouse-scroll {
+      width: 22px;
+      height: 36px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      padding-top: 7px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mouse-scroll:hover {
+      border-color: #c8b88a;
+      transform: translateY(-1px);
+    }
+
+    .mouse-wheel {
+      width: 2.5px;
+      height: 7px;
+      background: #ffffff;
+      border-radius: 2px;
+      animation: scrollPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateY(0); opacity: 1; }
+      70% { transform: translateY(8px); opacity: 0.25; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: width 0.35s ease, background 0.35s ease, border-radius 0.35s ease;
+      padding: 0;
+    }
+
+    .dot:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .dot.active {
+      width: 28px;
+      height: 6px;
+      border-radius: 4px;
+      background: rgba(200, 184, 138, 0.45);
+    }
+
+    .dot-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: #c8b88a;
+      border-radius: 4px;
+    }
+
+    /* Demo Campus Modal */
+    .demo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 18, 23, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .demo-modal-backdrop.open {
+      display: flex;
+    }
+
+    .demo-modal {
+      background: #1b262e;
+      border: 1px solid rgba(127, 202, 217, 0.28);
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .demo-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .demo-modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #84d3e3;
+    }
+
+    .demo-modal-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .demo-modal-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    /* High contrast toggle for accessibility demo */
+    body.high-contrast .hero-overlay {
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    body.large-text .nav-link {
+      font-size: 16.5px;
+    }
+
+    body.large-text .top-links a {
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-menu {
+        gap: 18px;
+      }
+      .nav-link {
+        font-size: 13.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-wrapper">
+    <!-- Hero Full-Screen Video Slides (1 to 5: önce yerel assets/ klasörü, yoksa CDN) -->
+    <div class="hero-slide active">
+      <video autoplay muted playsinline preload="auto">
+        <source src="assets/1.mp4" type="video/mp4">
+        <source src="https://cdn.munzur.edu.tr/hero/2026/1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-slide">
+      <video muted playsinline preload="auto">
+        <source src="assets/2.mp4" type="video/mp4">
+        <source src="https://cdn.munzur.edu.tr/hero/2026/2.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-slide">
+      <video muted playsinline preload="auto">
+        <source src="assets/3.mp4" type="video/mp4">
+        <source src="https://cdn.munzur.edu.tr/hero/2026/3.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-slide">
+      <video muted playsinline preload="auto">
+        <source src="assets/4.mp4" type="video/mp4">
+        <source src="https://cdn.munzur.edu.tr/hero/2026/4.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-slide">
+      <video muted playsinline preload="auto">
+        <source src="assets/5.mp4" type="video/mp4">
+        <source src="https://cdn.munzur.edu.tr/hero/2026/5.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Top Dark Gradient Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Site Header -->
+    <header class="site-header">
+      <!-- Top Utility Bar -->
+      <div class="top-bar">
+        <div class="container">
+          <div class="top-links">
+            <a href="#ubys" onclick="openDemoModal('UBYS — Üniversite Bilgi Yönetim Sistemi', 'Öğrenci ve akademisyen bilgi yönetim sistemi giriş ekranı demo bağlantısı.'); return false;">UBYS</a>
+            <a href="#webmail" onclick="openDemoModal('Kurumsal Web Mail', 'Munzur Üniversitesi kurumsal e-posta servisi (@munzur.edu.tr) demo bağlantısı.'); return false;">Web Mail</a>
+            <a href="#cop31" class="cop31-link" onclick="openDemoModal('COP31 Sürdürülebilir Kampüs', 'Munzur Üniversitesi iklim eylemi ve sürdürülebilir yerleşke projeleri.'); return false;">
+              <span class="cop31-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" stroke="#1e5631" stroke-width="1.6"/>
+                  <path d="M12 5C9.5 5 7.5 7 7.5 9.5C7.5 11.5 9 13 11 13.4V18H13V13.4C15 13 16.5 11.5 16.5 9.5C16.5 7 14.5 5 12 5Z" fill="#2e7d32"/>
+                  <path d="M8 18.5H16" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>COP31</span>
+            </a>
+          </div>
+
+          <!-- Faint Right Emblem Watermark -->
+          <div class="top-watermark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 16V30C10 37.732 16.268 44 24 44C31.732 44 38 37.732 38 30V16" stroke="#8fd3e0" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M17 18V29C17 32.866 20.134 36 24 36C27.866 36 31 32.866 31 29V18" stroke="#8fd3e0" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M24 14V28" stroke="#8fd3e0" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="main-nav" aria-label="Ana Menü">
+        <div class="container">
+          <!-- Munzur Üniversitesi PNG Logo & Wordmark -->
+          <a href="#" class="brand-logo" onclick="goToSlide(0); return false;">
+            <img
+              src="assets/logo.png"
+              alt="Munzur Üniversitesi Logosu"
+              class="brand-img"
+              onerror="this.style.display='none'; document.getElementById('fallbackLogoSvg').style.display='block';"
+            >
+            <!-- Yedek Vektörel Logo (logo.png yüklenemezse otomatik görünür) -->
+            <svg id="fallbackLogoSvg" style="display:none;" width="42" height="44" viewBox="0 0 48 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 11C19.5 7.5 22 6 24 4C26 6 28.5 7.5 30 11" stroke="#6ec5d6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 13.5C15 10.5 17.5 9.5 19.5 8.5" stroke="#6ec5d6" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M35 13.5C33 10.5 30.5 9.5 28.5 8.5" stroke="#6ec5d6" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M10 17V31C10 38.732 16.268 45 24 45C31.732 45 38 38.732 38 31V17" stroke="#6ec5d6" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M17 19V30C17 33.866 20.134 37 24 37C27.866 37 31 33.866 31 30V19" stroke="#6ec5d6" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M24 14V29" stroke="#6ec5d6" stroke-width="3.6" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-title">MUNZUR</span>
+              <span class="brand-subtitle">ÜNİVERSİTESİ</span>
+            </div>
+          </a>
+
+          <!-- Navigation Links -->
+          <ul class="nav-menu">
+            <!-- DOĞRUDAN YENİ SEKMEDE DEMO SİTESİNİ AÇAN BUTON -->
+            <li class="nav-item">
+              <a href="kampus-demo.html" target="_blank" rel="noopener noreferrer" class="nav-link">
+                <span>Munzur Kampüs</span>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="#universitemiz" class="nav-link" onclick="toggleDropdown(event, this)">
+                <span>Üniversitemiz</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a href="#" onclick="openDemoModal('Tarihçe & Misyon', '2008 yılında kurulan Munzur Üniversitesi kurumsal kimliği ve vizyonu.'); return false;">
+                  <span>Tarihçe ve Misyon</span>
+                </a>
+                <a href="#" onclick="openDemoModal('Yönetim', 'Rektörlük, Senato ve Yönetim Kurulu üyeleri.'); return false;">
+                  <span>Yönetim</span>
+                </a>
+                <a href="#" onclick="openDemoModal('Kalite Güvencesi', 'Kurumsal akreditasyon ve stratejik planlama süreçleri.'); return false;">
+                  <span>Kalite Komisyonu</span>
+                </a>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a href="#akademik" class="nav-link" onclick="toggleDropdown(event, this)">
+                <span>Akademik</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a href="#" onclick="openDemoModal('Fakülteler', 'Mühendislik, İİBF, Edebiyat, Güzel Sanatlar, Sağlık Bilimleri ve Spor Bilimleri Fakülteleri.'); return false;">
+                  <span>Fakülteler</span>
+                </a>
+                <a href="#" onclick="openDemoModal('Enstitüler', 'Lisansüstü Eğitim Enstitüsü yüksek lisans ve doktora programları.'); return false;">
+                  <span>Enstitüler</span>
+                </a>
+                <a href="#" onclick="openDemoModal('Meslek Yüksekokulları', 'Tunceli MYO, Pertek Sakine Genç MYO ve Çemişgezek MYO.'); return false;">
+                  <span>Meslek Yüksekokulları</span>
+                </a>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a href="#arastirma" class="nav-link" onclick="toggleDropdown(event, this)">
+                <span>Araştırma</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a href="#" onclick="openDemoModal('Uygulama ve Araştırma Merkezleri', 'Nadir Toprak Elementleri, Su Ürünleri ve Munzur Araştırma Merkezleri.'); return false;">
+                  <span>Araştırma Merkezleri</span>
+                </a>
+                <a href="#" onclick="openDemoModal('BAP Koordinatörlüğü', 'Bilimsel Araştırma Projeleri başvuru ve takip sistemi.'); return false;">
+                  <span>BAP Projeleri</span>
+                </a>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a href="#idari" class="nav-link" onclick="toggleDropdown(event, this)">
+                <span>İdari</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </a>
+              <div class="dropdown-menu">
+                <a href="#" onclick="openDemoModal('Genel Sekreterlik', 'İdari birimler koordinasyonu ve kurumsal yazışma süreçleri.'); return false;">
+                  <span>Genel Sekreterlik</span>
+                </a>
+                <a href="#" onclick="openDemoModal('Öğrenci İşleri Daire Başkanlığı', 'Kayıt, ders seçimi, akademik takvim ve mezuniyet işlemleri.'); return false;">
+                  <span>Öğrenci İşleri</span>
+                </a>
+                <a href="#" onclick="openDemoModal('Bilgi İşlem Daire Başkanlığı', 'Ağ altyapısı, UBYS ve dijital kampüs hizmetleri.'); return false;">
+                  <span>Bilgi İşlem</span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Bottom-Left Accessibility Button -->
+    <div class="accessibility-widget">
+      <button class="a11y-btn" id="a11yToggle" aria-label="Erişilebilirlik Seçenekleri" title="Erişilebilirlik">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9.5" stroke="white" stroke-width="1.6"/>
+          <circle cx="12" cy="7.5" r="1.4" fill="white"/>
+          <path d="M7.5 10.5H16.5" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M12 10.5V14L10 17.5M12 14L14 17.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="a11y-panel" id="a11yPanel">
+        <div class="a11y-panel-title">Erişilebilirlik Seçenekleri</div>
+        <div class="a11y-option">
+          <span>Yazı Boyutu</span>
+          <button class="a11y-action-btn" id="fontSizeBtn" type="button">Büyüt / Normal</button>
+        </div>
+        <div class="a11y-option">
+          <span>Arka Plan Videosu</span>
+          <button class="a11y-action-btn" id="videoToggleBtn" type="button">Duraklat</button>
+        </div>
+        <label class="a11y-option">
+          <span>Yüksek Kontrast</span>
+          <input type="checkbox" id="contrastCheck" onchange="document.body.classList.toggle('high-contrast', this.checked)">
+        </label>
+      </div>
+    </div>
+
+    <!-- Bottom Center Mouse Indicator & Slider Dots -->
+    <div class="hero-bottom-controls">
+      <div class="mouse-scroll" id="mouseNextBtn" title="Sonraki Slayt" aria-label="Sonraki Slayta Geç">
+        <div class="mouse-wheel"></div>
+      </div>
+
+      <div class="slider-dots" role="tablist" aria-label="Video Slayt Seçimi">
+        <button class="dot active" data-slide="0" aria-label="Video 1"><span class="dot-progress"></span></button>
+        <button class="dot" data-slide="1" aria-label="Video 2"><span class="dot-progress"></span></button>
+        <button class="dot" data-slide="2" aria-label="Video 3"><span class="dot-progress"></span></button>
+        <button class="dot" data-slide="3" aria-label="Video 4"><span class="dot-progress"></span></button>
+        <button class="dot" data-slide="4" aria-label="Video 5"><span class="dot-progress"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Info Modal -->
+  <div class="demo-modal-backdrop" id="demoModal" onclick="if(event.target===this) closeDemoModal()">
+    <div class="demo-modal">
+      <div class="demo-modal-header">
+        <h3 class="demo-modal-title" id="demoModalTitle">Bilgi</h3>
+        <button class="demo-modal-close" onclick="closeDemoModal()" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="demo-modal-body" id="demoModalBody"></p>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.hero-slide');
+    const videos = document.querySelectorAll('.hero-slide video');
+    const dots = document.querySelectorAll('.slider-dots .dot');
+    const SLIDE_DURATION_MS = 10000;
+
+    let currentIndex = 0;
+    let isPaused = false;
+    let slideStartTime = performance.now();
+    let elapsedBeforePause = 0;
+    let animationFrameId = null;
+    let wheelLock = false;
+
+    function playVideoSafely(videoEl) {
+      if (!videoEl) return;
+      try {
+        videoEl.currentTime = 0;
+        const playPromise = videoEl.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      } catch (err) {}
+    }
+
+    function goToSlide(index) {
+      const total = slides.length;
+      currentIndex = ((index % total) + total) % total;
+
+      slides.forEach((slide, i) => {
+        const isTarget = i === currentIndex;
+        slide.classList.toggle('active', isTarget);
+        const vid = videos[i];
+        if (isTarget) {
+          if (!isPaused) {
+            playVideoSafely(vid);
+          } else {
+            vid.currentTime = 0;
+          }
+        } else {
+          vid.pause();
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+        const bar = dot.querySelector('.dot-progress');
+        if (bar) {
+          bar.style.width = '0%';
+        }
+      });
+
+      slideStartTime = performance.now();
+      elapsedBeforePause = 0;
+    }
+
+    function nextSlide() {
+      goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentIndex - 1);
+    }
+
+    function updateSlideProgress(now) {
+      if (!isPaused) {
+        const elapsed = elapsedBeforePause + (now - slideStartTime);
+        const progressPercent = Math.min((elapsed / SLIDE_DURATION_MS) * 100, 100);
+        const activeBar = dots[currentIndex]?.querySelector('.dot-progress');
+        if (activeBar) {
+          activeBar.style.width = `${progressPercent}%`;
+        }
+        if (elapsed >= SLIDE_DURATION_MS) {
+          nextSlide();
+        }
+      }
+      animationFrameId = requestAnimationFrame(updateSlideProgress);
+    }
+
+    videos.forEach((vid, idx) => {
+      vid.addEventListener('ended', () => {
+        if (idx === currentIndex && !isPaused) {
+          nextSlide();
+        }
+      });
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+      });
+    });
+
+    document.getElementById('mouseNextBtn').addEventListener('click', nextSlide);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        closeDemoModal();
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (wheelLock || document.getElementById('demoModal').classList.contains('open')) return;
+      if (Math.abs(e.deltaY) > 25) {
+        wheelLock = true;
+        if (e.deltaY > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+        setTimeout(() => {
+          wheelLock = false;
+        }, 850);
+      }
+    }, { passive: true });
+
+    function toggleDropdown(event, linkEl) {
+      event.preventDefault();
+      const parent = linkEl.parentElement;
+      const isAlreadyActive = parent.classList.contains('active');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      if (!isAlreadyActive) {
+        parent.classList.add('active');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      }
+      if (!e.target.closest('.accessibility-widget')) {
+        document.getElementById('a11yPanel').classList.remove('open');
+      }
+    });
+
+    document.getElementById('a11yToggle').addEventListener('click', () => {
+      document.getElementById('a11yPanel').classList.toggle('open');
+    });
+
+    document.getElementById('fontSizeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('large-text');
+    });
+
+    const videoToggleBtn = document.getElementById('videoToggleBtn');
+    videoToggleBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      const activeVideo = videos[currentIndex];
+      if (isPaused) {
+        elapsedBeforePause += performance.now() - slideStartTime;
+        if (activeVideo) activeVideo.pause();
+        videoToggleBtn.textContent = 'Oynat';
+      } else {
+        slideStartTime = performance.now();
+        if (activeVideo) activeVideo.play().catch(() => {});
+        videoToggleBtn.textContent = 'Duraklat';
+      }
+    });
+
+    function openDemoModal(title, body) {
+      document.getElementById('demoModalTitle').textContent = title;
+      document.getElementById('demoModalBody').textContent = body;
+      document.getElementById('demoModal').classList.add('open');
+    }
+
+    function closeDemoModal() {
+      document.getElementById('demoModal').classList.remove('open');
+    }
+
+    playVideoSafely(videos[0]);
+    animationFrameId = requestAnimationFrame(updateSlideProgress);
+  </script>
+</body>
+</html>

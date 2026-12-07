@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Munzur Kampüs — Dijital Kampüs Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="sr-only">İçeriğe geç</a>
+  <div class="demo-strip" role="note"><strong>Demo sürüm</strong> · Veriler sahtedir · Yapılan değişiklikler anında yansır.</div>
+
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="#/" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <i class="fa-solid fa-building-columns" style="display:none; color:#1a7a6e; font-size:20px;"></i>
+        </div>
+        <div class="brand-titles">
+          <h1>MUNZUR KAMPÜS</h1>
+          <span>Dijital Kampüs Rehberi</span>
+        </div>
+      </a>
+      <nav class="desktop-nav" id="desktopNav" aria-label="Ana menü"></nav>
+      <div class="header-tools">
+        <div class="search-wrap" role="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <label for="searchInput" class="sr-only">Kampüste ara</label>
+          <input id="searchInput" class="input-field" type="search" autocomplete="off"
+                placeholder="Oda, birim, hoca ara… (ör. d104, yemekhane nerede)"
+                aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list">
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Arama sonuçları"></div>
+        </div>
+        <div id="bellWrap" style="position:relative;"></div>
+        <div id="userArea" class="row" style="flex-wrap:nowrap;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main-container" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <span>Munzur Kampüs · Pilot sürüm 1.0 · Mühendislik Fakültesi (iç plan), Yemekhane, Öğrenci İşleri, Kütüphane, Dolmuş Durağı</span>
+    <button type="button" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Demo verisini sıfırla</button>
+  </footer>
+
+  <nav class="mobile-bottom-nav" id="mobileNav" aria-label="Mobil menü"></nav>
+  <div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-box" role="dialog" aria-label="Menü" id="drawerBox"></div></div>
+
+  <div id="modal" class="modal-backdrop" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" id="modalBox"></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
